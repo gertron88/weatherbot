@@ -1,0 +1,45 @@
+# WeatherBot Configuration Example
+# Copy this to config.yaml and customize as needed
+
+providers:
+  openmeteo:
+    baseUrl: "https://api.open-meteo.com/v1"
+    timeoutSeconds: 5
+    defaultParams:
+      current:
+        - "temperature_2m"
+        - "relative_humidity_2m"
+        - "apparent_temperature"
+        - "weather_code"
+        - "wind_speed_10m"
+        - "wind_direction_10m"
+        - "pressure_msl"
+      daily:
+        - "weather_code"
+        - "temperature_2m_max"
+        - "temperature_2m_min"
+        - "precipitation_probability_max"
+        - "wind_speed_10m_max"
+    rateLimitPerMinute: 60
+
+  wttrin:
+    baseUrl: "https://wttr.in"
+    timeoutSeconds: 4
+
+cache:
+  type: "memory"               # "memory" or "redis"
+  currentWeatherTTL: 600       # 10 minutes
+  forecastTTL: 1800            # 30 minutes
+  maxEntries: 1000
+  # redisUrl: "redis://localhost:6379/0"  # Only needed if type is "redis"
+
+units:
+  temperature: "C"             # "C" or "F"
+  distance: "km"               # "km" or "mi"
+  speed: "kmh"                 # "kmh" or "mph"
+
+fallbackSequence:
+  - "openmeteo"
+  - "wttrin"
+
+debug: false
